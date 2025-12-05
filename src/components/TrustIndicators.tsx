@@ -145,18 +145,6 @@ const TrustIndicators = () => {
           </div>
         </div>
       </div>
-
-      {/* Access section below */}
-      <div className="relative z-10 mt-8 md:mt-12">
-        <div className="bg-gradient-to-r from-black via-red-950 to-red-900 py-12 md:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold">
-              <span className="text-white">Access </span>
-              <span className="text-[#FF4B4B]">17,000+</span>
-            </h2>
-          </div>
-        </div>
-      </div>
     </section>
   );
 };

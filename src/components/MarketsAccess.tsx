@@ -45,15 +45,16 @@ const MarketsAccess = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-            Access <span className="text-red-500">17,000+</span> markets all in
-            one
-          </h2>
-          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-            Trade forex, shares, indices, and commodities with competitive
-            spreads, deep liquidity, and seamless execution.
-          </p>
-
+          <div className="max-w-xl flex flex-col mx-auto">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+              Access <span className="text-red-500">17,000+</span> markets all
+              in one
+            </h2>
+            <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+              Trade forex, shares, indices, and commodities with competitive
+              spreads, deep liquidity, and seamless execution.
+            </p>
+          </div>
           {/* Badges */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             {badges.map((badge, index) => (
