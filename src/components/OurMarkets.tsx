@@ -1,8 +1,10 @@
 import { TrendingUp, ArrowRight, Repeat } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useOptimistic } from 'react';
 
 const OurMarkets = () => {
   const [activeTab, setActiveTab] = useState('Most Traded');
+
+  const [optimisticTab, setOptimisticTab] = useOptimistic(activeTab);
 
   const tabs = [
     'Most Traded',
@@ -75,7 +77,10 @@ const OurMarkets = () => {
             {tabs.map((tab) => (
               <button
                 key={tab}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => {
+                  setOptimisticTab(tab);
+                  setActiveTab(tab);
+                }}
                 className={`px-6 py-3 rounded-full font-medium transition-all ${
                   activeTab === tab
                     ? 'bg-red-600 text-white shadow-lg'

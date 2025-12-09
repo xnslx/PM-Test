@@ -1,5 +1,9 @@
 import { Play } from 'lucide-react';
 
+import { lazy, Suspense } from 'react';
+
+const HeroImage = lazy(() => import('../components/Images/HeroImage'));
+
 const Hero = () => {
   return (
     <section className="relative bg-gradient-hero text-white overflow-hidden">
@@ -37,11 +41,9 @@ const Hero = () => {
           <div className="relative z-10">
             <div className="relative translate-y-16">
               <div className="shadow-card-hover rounded-3xl overflow-hidden">
-                <img
-                  src="/assets/hero.png"
-                  alt="Trading Watchlist on Mobile"
-                  className="w-full h-auto scale-105 lg:scale-110"
-                />
+                <Suspense fallback={null}>
+                  <HeroImage />
+                </Suspense>
               </div>
             </div>
           </div>

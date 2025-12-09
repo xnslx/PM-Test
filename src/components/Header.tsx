@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { useActionState } from 'react';
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const [state, formAction, isPending] = useActionState(
+    async (prevState: any, formDate: any) => {
+      return { success: true };
+    },
+    { success: false }
+  );
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -96,8 +104,12 @@ const Header = () => {
 
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-4">
-            <button className="bg-[#FF4B4B] text-white px-8 py-3 rounded-full hover:bg-[#E63939] transition-colors font-semibold">
-              Register
+            <button
+              className="bg-[#FF4B4B] text-white px-8 py-3 rounded-full hover:bg-[#E63939] transition-colors font-semibold"
+              formAction={formAction}
+              disabled={isPending}
+            >
+              {isPending ? 'Registering...' : 'Register'}
             </button>
             <button className="flex flex-col items-center justify-center gap-1 w-10 h-10">
               <div className="w-6 h-6 rounded-full bg-gradient-to-b from-pink-200 to-pink-100"></div>
